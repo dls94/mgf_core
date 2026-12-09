@@ -139,3 +139,16 @@ def test_release_has_timezone_aware_creation_date():
 
     assert isinstance(release.created_at, datetime)
     assert release.created_at.tzinfo == UTC
+
+def test_release_is_not_featured_by_default():
+    assert make_release().is_featured is False
+
+
+def test_feature_and_unfeature_release():
+    release = make_release()
+
+    release.feature()
+    assert release.is_featured is True
+
+    release.unfeature()
+    assert release.is_featured is False
