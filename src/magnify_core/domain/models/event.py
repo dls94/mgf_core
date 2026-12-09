@@ -51,6 +51,12 @@ class Event:
 
         self.is_published = True
 
+    def unpublish(self) -> None:
+        if not self.is_published:
+            raise ValueError("L'événement n'est pas publié.")
+
+        self.is_published = False
+
     def update_profile(
             self,
             title: str | None = None,

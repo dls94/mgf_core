@@ -83,8 +83,41 @@ class Release:
             )
         self.is_published = True
 
+    def unpublish(self) -> None:
+        """Retire la sortie de la vitrine (et de la une)."""
+
+        if not self.is_published:
+            raise ValueError("La release n'est pas publiée.")
+
+        self.is_published = False
+        self.is_featured = False
+
+    def replace_tracks(self, tracks: list[Track]) -> None:
+        """Remplace la liste des morceaux, renumérotés dans l'ordre donné."""
+
+        if self.is_published and not tracks:
+            raise ValueError(
+                "Une release publiée doit garder au moins un morceau."
+            )
+
+        self.tracks = [
+            Track(
+                title=track.title,
+                duration_seconds=track.duration_seconds,
+                isrc=track.isrc,
+                track_number=position,
+            )
+            for position, track in enumerate(tracks, start=1)
+        ]
+
     def feature(self) -> None:
-        """Met la sortie « à la une »."""
+        """Met la sortie « à la une ». Seule une sortie publiée peut l'être."""
+
+        if not self.is_published:
+            raise ValueError(
+                "Seule une release publiée peut être mise à la une."
+            )
+
         self.is_featured = True
 
     def unfeature(self) -> None:

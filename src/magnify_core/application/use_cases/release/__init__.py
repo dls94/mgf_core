@@ -4,6 +4,8 @@ from .featured_release import FeatureRelease, GetFeaturedRelease, UnfeatureRelea
 from .get_current_artist_releases import GetCurrentArtistReleases
 from .get_release import GetRelease
 from .list_releases import ListReleases
+from .publish_release import PublishRelease, UnpublishRelease
+from .replace_release_tracks import ReplaceReleaseTracks, TrackInput
 from .update_release import UpdateRelease
 
 __all__ = [
@@ -14,6 +16,10 @@ __all__ = [
     "GetFeaturedRelease",
     "GetRelease",
     "ListReleases",
+    "PublishRelease",
+    "ReplaceReleaseTracks",
+    "TrackInput",
     "UnfeatureRelease",
+    "UnpublishRelease",
     "UpdateRelease",
 ]

@@ -96,3 +96,16 @@ def test_event_can_update_profile():
     assert event.title == "Concert Magnify Deluxe"
     assert event.description == "Nouvelle description"
     assert event.city == "Paris"
+
+def test_published_event_can_be_unpublished():
+    event = make_event()
+    event.publish()
+
+    event.unpublish()
+
+    assert event.is_published is False
+
+
+def test_unpublished_event_cannot_be_unpublished():
+    with pytest.raises(ValueError, match="n'est pas publié"):
+        make_event().unpublish()
