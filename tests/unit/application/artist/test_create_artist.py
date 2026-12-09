@@ -36,3 +36,10 @@ async def test_create_artist_rejects_blank_name():
         raise AssertionError("Une erreur ValueError était attendue.")
 
     assert repository.artists == {}
+
+async def test_create_artist_can_create_a_former_artist():
+    repository = InMemoryArtistRepository()
+
+    artist = await CreateArtist(repository).execute(name="Ancien", is_former=True)
+
+    assert artist.is_former is True

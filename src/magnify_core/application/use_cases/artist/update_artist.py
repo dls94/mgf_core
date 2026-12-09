@@ -16,6 +16,7 @@ class UpdateArtist:
         picture_url: str | None = None,
         spotify_url: str | None = None,
         instagram_url: str | None = None,
+        is_former: bool | None = None,
     ) -> Artist | None:
         artist = await self.repository.get_by_id(artist_id)
 
@@ -28,6 +29,7 @@ class UpdateArtist:
             picture_url=picture_url,
             spotify_url=spotify_url,
             instagram_url=instagram_url,
+            is_former=is_former,
         )
 
         return await self.repository.save(artist)

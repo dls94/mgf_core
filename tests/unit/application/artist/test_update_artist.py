@@ -60,3 +60,15 @@ async def test_update_artist_rejects_invalid_profile_data():
             artist_id=artist.id,
             name="   ",
         )
+
+async def test_update_artist_can_toggle_former_status():
+    repository = InMemoryArtistRepository()
+    artist = Artist(name="Artiste")
+    await repository.save(artist)
+    use_case = UpdateArtist(repository)
+
+    updated = await use_case.execute(artist_id=artist.id, is_former=True)
+    assert updated is not None and updated.is_former is True
+
+    updated = await use_case.execute(artist_id=artist.id, is_former=False)
+    assert updated is not None and updated.is_former is False

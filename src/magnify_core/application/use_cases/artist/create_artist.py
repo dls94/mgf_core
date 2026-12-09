@@ -14,6 +14,7 @@ class CreateArtist:
         picture_url: str | None = None,
         spotify_url: str | None = None,
         instagram_url: str | None = None,
+        is_former: bool = False,
     ) -> Artist:
         artist = Artist(
             name=name,
@@ -21,6 +22,7 @@ class CreateArtist:
             picture_url=picture_url,
             spotify_url=spotify_url,
             instagram_url=instagram_url,
+            is_former=is_former,
         )
 
         return await self.repository.save(artist)

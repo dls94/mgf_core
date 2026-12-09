@@ -7,5 +7,8 @@ class ListArtists:
     def __init__(self, repository: ArtistRepositoryPort) -> None:
         self.repository = repository
 
-    async def execute(self) -> list[Artist]:
-        return await self.repository.list_all()
+    async def execute(self, include_former: bool = True) -> list[Artist]:
+        artists = await self.repository.list_all()
+        if include_former:
+            return artists
+        return [artist for artist in artists if not artist.is_former]
