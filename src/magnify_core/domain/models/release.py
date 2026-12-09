@@ -45,6 +45,7 @@ class Release:
     spotify_url: str | None = None
     tracks: list[Track] = field(default_factory=list)
     is_published: bool = False
+    is_featured: bool = False  # Sortie mise « à la une » sur la vitrine
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
 
@@ -81,6 +82,14 @@ class Release:
                 "Impossible de publier la release : il manque la pochette ou au moins un morceau."
             )
         self.is_published = True
+
+    def feature(self) -> None:
+        """Met la sortie « à la une »."""
+        self.is_featured = True
+
+    def unfeature(self) -> None:
+        """Retire la sortie de la une."""
+        self.is_featured = False
 
     def update_profile(
             self,

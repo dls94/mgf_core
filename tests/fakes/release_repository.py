@@ -23,3 +23,16 @@ class InMemoryReleaseRepository:
 
         del self.releases[release_id]
         return True
+
+    async def list_by_artist_id(self, artist_id: UUID) -> list[Release]:
+        return [
+            release
+            for release in self.releases.values()
+            if release.artist_id == artist_id
+        ]
+
+    async def get_featured(self) -> Release | None:
+        return next(
+            (release for release in self.releases.values() if release.is_featured),
+            None,
+        )

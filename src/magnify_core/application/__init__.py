@@ -25,9 +25,12 @@ from .use_cases.news import (
 from .use_cases.release import (
     CreateRelease,
     DeleteRelease,
+    FeatureRelease,
     GetCurrentArtistReleases,
+    GetFeaturedRelease,
     GetRelease,
     ListReleases,
+    UnfeatureRelease,
     UpdateRelease,
 )
 from .use_cases.user import (
@@ -51,10 +54,12 @@ __all__ = [
     "DeleteNews",
     "DeleteRelease",
     "DeleteUser",
+    "FeatureRelease",
     "GetArtist",
     "GetCurrentArtist",
     "GetCurrentArtistReleases",
     "GetEvent",
+    "GetFeaturedRelease",
     "GetNews",
     "GetRelease",
     "GetUser",
@@ -64,6 +69,7 @@ __all__ = [
     "ListReleases",
     "ListUsers",
     "PublishNews",
+    "UnfeatureRelease",
     "UnpublishNews",
     "UpdateArtist",
     "UpdateEvent",
