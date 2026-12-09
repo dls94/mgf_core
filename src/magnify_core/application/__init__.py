@@ -18,6 +18,8 @@ from .use_cases.event import (
     DeleteEvent,
     GetEvent,
     ListEvents,
+    PublishEvent,
+    UnpublishEvent,
     UpdateEvent,
 )
 from .use_cases.news import (
@@ -37,7 +39,10 @@ from .use_cases.release import (
     GetFeaturedRelease,
     GetRelease,
     ListReleases,
+    PublishRelease,
+    ReplaceReleaseTracks,
     UnfeatureRelease,
+    UnpublishRelease,
     UpdateRelease,
 )
 from .use_cases.user import (
@@ -79,10 +84,15 @@ __all__ = [
     "ListReleases",
     "ListUsers",
     "MarkContactMessageAsRead",
+    "PublishEvent",
     "PublishNews",
+    "PublishRelease",
+    "ReplaceReleaseTracks",
     "SubmitContactMessage",
     "UnfeatureRelease",
+    "UnpublishEvent",
     "UnpublishNews",
+    "UnpublishRelease",
     "UpdateArtist",
     "UpdateEvent",
     "UpdateNews",

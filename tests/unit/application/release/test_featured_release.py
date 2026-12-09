@@ -1,6 +1,8 @@
 from datetime import date
 from uuid import uuid4
 
+import pytest
+
 from magnify_core.application.use_cases.release import (
     FeatureRelease,
     GetFeaturedRelease,
@@ -11,11 +13,15 @@ from tests.fakes.release_repository import InMemoryReleaseRepository
 
 
 def make_release(title: str) -> Release:
-    return Release(
+    release = Release(
         title=title,
         release_type=ReleaseType.SINGLE,
         release_date=date(2026, 11, 1),
+        cover_url="https://example.com/cover.jpg",
     )
+    release.add_track(title="Intro", duration_seconds=180)
+    release.publish()
+    return release
 
 
 async def test_no_featured_release_by_default():
@@ -79,3 +85,18 @@ async def test_unfeature_unknown_release_returns_none():
     repository = InMemoryReleaseRepository()
 
     assert await UnfeatureRelease(repository).execute(uuid4()) is None
+
+
+async def test_feature_draft_release_is_refused():
+    repository = InMemoryReleaseRepository()
+    draft = Release(
+        title="Brouillon",
+        release_type=ReleaseType.SINGLE,
+        release_date=date(2026, 11, 1),
+    )
+    await repository.save(draft)
+
+    with pytest.raises(ValueError, match="publiée"):
+        await FeatureRelease(repository).execute(draft.id)
+
+    assert repository.releases[draft.id].is_featured is False

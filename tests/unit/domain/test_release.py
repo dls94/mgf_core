@@ -145,10 +145,73 @@ def test_release_is_not_featured_by_default():
 
 
 def test_feature_and_unfeature_release():
-    release = make_release()
+    release = make_publishable_release()
+    release.publish()
 
     release.feature()
     assert release.is_featured is True
 
     release.unfeature()
     assert release.is_featured is False
+
+
+def make_publishable_release(**kwargs) -> Release:
+    release = make_release(cover_url="https://example.com/cover.jpg", **kwargs)
+    release.add_track(title="Intro", duration_seconds=180)
+    return release
+
+
+def test_published_release_can_be_unpublished():
+    release = make_publishable_release()
+    release.publish()
+
+    release.unpublish()
+
+    assert release.is_published is False
+
+
+def test_unpublish_also_removes_release_from_featured():
+    release = make_publishable_release()
+    release.publish()
+    release.feature()
+
+    release.unpublish()
+
+    assert release.is_featured is False
+
+
+def test_unpublished_release_cannot_be_unpublished():
+    with pytest.raises(ValueError, match="n'est pas publiée"):
+        make_release().unpublish()
+
+
+def test_unpublished_release_cannot_be_featured():
+    with pytest.raises(ValueError, match="publiée"):
+        make_release().feature()
+
+
+def test_replace_tracks_renumbers_tracks_in_order():
+    release = make_publishable_release()
+
+    release.replace_tracks(
+        [
+            Track(title="Un", duration_seconds=120, track_number=7),
+            Track(title="Deux", duration_seconds=200, isrc="FRXXX2600001"),
+        ]
+    )
+
+    assert [(t.title, t.track_number) for t in release.tracks] == [
+        ("Un", 1),
+        ("Deux", 2),
+    ]
+    assert release.tracks[1].isrc == "FRXXX2600001"
+
+
+def test_published_release_must_keep_at_least_one_track():
+    release = make_publishable_release()
+    release.publish()
+
+    with pytest.raises(ValueError, match="au moins un morceau"):
+        release.replace_tracks([])
+
+    assert len(release.tracks) == 1
