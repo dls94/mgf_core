@@ -26,3 +26,26 @@ async def test_list_artists_returns_empty_list_when_no_artists():
     result = await use_case.execute()
 
     assert result == []
+
+async def test_list_artists_can_exclude_former_artists():
+    repository = InMemoryArtistRepository()
+    current = Artist(name="Actuelle")
+    former = Artist(name="Ancien", is_former=True)
+    await repository.save(current)
+    await repository.save(former)
+
+    result = await ListArtists(repository).execute(include_former=False)
+
+    assert result == [current]
+
+
+async def test_list_artists_includes_former_artists_by_default():
+    repository = InMemoryArtistRepository()
+    current = Artist(name="Actuelle")
+    former = Artist(name="Ancien", is_former=True)
+    await repository.save(current)
+    await repository.save(former)
+
+    result = await ListArtists(repository).execute()
+
+    assert result == [current, former]

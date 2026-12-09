@@ -12,6 +12,7 @@ class Artist:
     spotify_url: str | None = None
     instagram_url: str | None = None
     picture_url: str | None = None
+    is_former: bool = False
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def __post_init__(self) -> None:
@@ -48,6 +49,7 @@ class Artist:
             picture_url: str | None = None,
             spotify_url: str | None = None,
             instagram_url: str | None = None,
+            is_former: bool | None = None,
     ) -> None:
         if name is not None:
             if not name.strip():
@@ -67,3 +69,6 @@ class Artist:
 
         if instagram_url is not None:
             self.instagram_url = instagram_url
+
+        if is_former is not None:
+            self.is_former = is_former

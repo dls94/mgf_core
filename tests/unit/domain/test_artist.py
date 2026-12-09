@@ -164,3 +164,24 @@ def test_artist_update_profile_rejects_invalid_spotify_url():
         artist.update_profile(
             spotify_url="https://youtube.com/artist"
         )
+
+def test_artist_is_current_by_default():
+    artist = Artist(name="Test Artist")
+
+    assert artist.is_former is False
+
+
+def test_artist_can_be_marked_as_former():
+    artist = Artist(name="Test Artist")
+
+    artist.update_profile(is_former=True)
+
+    assert artist.is_former is True
+
+
+def test_update_profile_without_is_former_keeps_status():
+    artist = Artist(name="Test Artist", is_former=True)
+
+    artist.update_profile(bio="Nouvelle bio")
+
+    assert artist.is_former is True
