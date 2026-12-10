@@ -215,3 +215,15 @@ def test_published_release_must_keep_at_least_one_track():
         release.replace_tracks([])
 
     assert len(release.tracks) == 1
+
+
+def test_release_has_no_smart_link_by_default():
+    assert make_release().smart_link_url is None
+
+
+def test_update_profile_sets_smart_link():
+    release = make_release()
+
+    release.update_profile(smart_link_url="https://ampl.ink/paolaadams/release/tvm")
+
+    assert release.smart_link_url == "https://ampl.ink/paolaadams/release/tvm"
