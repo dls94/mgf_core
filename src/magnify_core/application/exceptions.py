@@ -12,3 +12,7 @@ class ArtistNotFoundError(Exception):
 
 class AdminRightsError(Exception):
     """Raised when an account change is not allowed for the acting user."""
+
+
+class InvalidPasswordError(Exception):
+    """Raised when a password change is refused."""
