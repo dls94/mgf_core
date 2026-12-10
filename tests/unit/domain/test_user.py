@@ -150,3 +150,19 @@ def test_artist_user_can_be_linked_to_artist():
     )
 
     assert user.artist_id == artist_id
+
+def test_user_is_not_owner_by_default():
+    user = User(email="admin@magnify.music", password_hash="hashed-password")
+
+    assert user.is_owner is False
+
+
+def test_owner_must_be_admin():
+    with pytest.raises(ValueError, match="propriétaire doit être administrateur"):
+        User(
+            email="artist@magnify.music",
+            password_hash="hashed-password",
+            role=UserRole.ARTIST,
+            artist_id=uuid4(),
+            is_owner=True,
+        )

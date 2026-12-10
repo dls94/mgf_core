@@ -8,3 +8,7 @@ class ReferencedArtistDeletionError(Exception):
     
 class ArtistNotFoundError(Exception):
     pass
+
+
+class AdminRightsError(Exception):
+    """Raised when an account change is not allowed for the acting user."""
