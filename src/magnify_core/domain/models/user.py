@@ -17,6 +17,7 @@ class User:
     id: UUID = field(default_factory=uuid4)
     artist_id: UUID | None = None
     is_active: bool = True
+    is_owner: bool = False
     created_at: datetime = field(
         default_factory=lambda: datetime.now(UTC)
     )
@@ -33,6 +34,9 @@ class User:
 
         if self.role == UserRole.ARTIST and self.artist_id is None:
             raise ValueError("Un utilisateur ARTIST doit être associé à un artiste.")
+
+        if self.is_owner and self.role != UserRole.ADMIN:
+            raise ValueError("Le propriétaire doit être administrateur.")
 
     def deactivate(self) -> None:
         if not self.is_active:
