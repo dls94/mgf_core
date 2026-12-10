@@ -27,6 +27,7 @@ class UpdateRelease:
         spotify_url: str | None = None,
         artist_id: UUID | None = None,
         artist_id_provided: bool = False,
+        smart_link_url: str | None = None,
     ) -> Release | None:
         release = await self.repository.get_by_id(release_id)
 
@@ -48,6 +49,7 @@ class UpdateRelease:
             spotify_url=spotify_url,
             artist_id=artist_id,
             artist_id_provided=artist_id_provided,
+            smart_link_url=smart_link_url,
         )
 
         return await self.repository.save(release)

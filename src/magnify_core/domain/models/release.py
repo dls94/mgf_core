@@ -43,6 +43,8 @@ class Release:
     artist_id: UUID | None = None
     upc: str | None = None  # Code barre produit / Universal Product Code
     spotify_url: str | None = None
+    # Lien unique vers toutes les plateformes (ampl.ink, Linktree…)
+    smart_link_url: str | None = None
     tracks: list[Track] = field(default_factory=list)
     is_published: bool = False
     is_featured: bool = False  # Sortie mise « à la une » sur la vitrine
@@ -134,6 +136,7 @@ class Release:
             spotify_url: str | None = None,
             artist_id: UUID | None = None,
             artist_id_provided: bool = False,
+            smart_link_url: str | None = None,
     ) -> None:
         if title is not None:
             if not title.strip():
@@ -154,6 +157,9 @@ class Release:
 
         if spotify_url is not None:
             self.spotify_url = spotify_url
+
+        if smart_link_url is not None:
+            self.smart_link_url = smart_link_url
 
         if artist_id_provided:
             self.artist_id = artist_id
