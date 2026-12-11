@@ -20,8 +20,9 @@ class RoyaltyRepositoryPort(Protocol):
         dates_inserted: Collection[date],
         record: RoyaltyImport,
     ) -> RoyaltyImport:
-        """En une transaction : supprime les lignes dont la date d'insertion figure
-        dans `dates_inserted`, insère `lines` et enregistre la trace d'import.
+        """En une transaction : supprime les lignes du distributeur `record.distributor`
+        dont la date d'insertion figure dans `dates_inserted`, insère `lines` et
+        enregistre la trace d'import.
         Doit remplir `record.replaced_line_count` avec le nombre de lignes supprimées."""
         ...
 
@@ -31,7 +32,8 @@ class RoyaltyRepositoryPort(Protocol):
 
     async def totals(self, filters: RoyaltyFilters) -> RoyaltyTotals:
         """Totaux (écoutes, gains USD et EUR, période couverte) pour les filtres.
-        Les euros se calculent avec le taux du mois de vente de chaque ligne."""
+        Les euros : montant natif `earnings_eur` s'il existe, sinon dollars convertis
+        avec le taux du mois de vente."""
         ...
 
     async def breakdown(

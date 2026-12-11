@@ -24,6 +24,14 @@ class RoyaltyLine:
     source_type: str
     country: str
     earnings_usd: Decimal
+    distributor: str = "DistroKid"
+    # Montant d'origine en euros quand le distributeur paie en euros (iMusician).
+    # Sinon None : les euros se calculent avec le taux BCE du mois de vente.
+    earnings_eur: Decimal | None = None
+
+
+DISTROKID = "DistroKid"
+IMUSICIAN = "iMusician"
 
 
 @dataclass(frozen=True)
@@ -45,6 +53,9 @@ class ExchangeRate:
     def to_eur(self, amount_usd: Decimal) -> Decimal:
         return amount_usd / self.usd_per_eur
 
+    def to_usd(self, amount_eur: Decimal) -> Decimal:
+        return amount_eur * self.usd_per_eur
+
 
 @dataclass
 class RoyaltyImport:
@@ -57,6 +68,7 @@ class RoyaltyImport:
     last_date_inserted: date
     total_earnings_usd: Decimal
     imported_by: UUID | None = None
+    distributor: str = DISTROKID
     id: UUID = field(default_factory=uuid4)
     imported_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
@@ -68,6 +80,7 @@ class RoyaltyDimension(str, Enum):
     TRACK = "track"  # par ISRC
     STORE = "store"
     COUNTRY = "country"
+    DISTRIBUTOR = "distributor"
 
 
 @dataclass(frozen=True)
@@ -79,6 +92,7 @@ class RoyaltyFilters:
     isrc: str | None = None
     store: str | None = None
     country: str | None = None
+    distributor: str | None = None
 
     def __post_init__(self) -> None:
         if self.start_month is not None:
@@ -97,6 +111,7 @@ class RoyaltyFilters:
             and (self.isrc is None or line.isrc == self.isrc)
             and (self.store is None or line.store == self.store)
             and (self.country is None or line.country == self.country)
+            and (self.distributor is None or line.distributor == self.distributor)
         )
 
 
@@ -130,3 +145,4 @@ class RoyaltyDashboard:
     by_track: list[RoyaltyBucket]
     by_store: list[RoyaltyBucket]
     by_country: list[RoyaltyBucket]
+    by_distributor: list[RoyaltyBucket]

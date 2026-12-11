@@ -16,7 +16,12 @@ class InMemoryRoyaltyRepository:
         self.release_titles = release_titles or {}
 
     async def replace_report(self, lines, dates_inserted, record):
-        kept = [line for line in self.lines if line.date_inserted not in dates_inserted]
+        kept = [
+            line
+            for line in self.lines
+            if line.distributor != record.distributor
+            or line.date_inserted not in dates_inserted
+        ]
         record.replaced_line_count = len(self.lines) - len(kept)
         self.lines = kept + list(lines)
         self.imports.append(record)
@@ -26,6 +31,8 @@ class InMemoryRoyaltyRepository:
         return sorted(self.imports, key=lambda r: r.imported_at, reverse=True)
 
     def _eur(self, line):
+        if line.earnings_eur is not None:
+            return line.earnings_eur
         return self.rates[line.sale_month].to_eur(line.earnings_usd)
 
     async def totals(self, filters):
@@ -76,6 +83,8 @@ class InMemoryRoyaltyRepository:
                 return line.store, line.store
             case RoyaltyDimension.COUNTRY:
                 return line.country, line.country
+            case RoyaltyDimension.DISTRIBUTOR:
+                return line.distributor, line.distributor
 
     async def list_lines(self, filters):
         return sorted(
