@@ -116,3 +116,20 @@ async def test_delete_news():
 
     assert await DeleteNews(repository).execute(news.id) is True
     assert await DeleteNews(repository).execute(news.id) is False
+
+
+async def test_create_and_update_news_link():
+    repository = InMemoryNewsRepository()
+
+    news = await CreateNews(repository).execute(
+        title="Live YouTube",
+        content="Retrouvez-nous sur YouTube.",
+        link_url="https://www.youtube.com/@magnify",
+    )
+    assert news.link_url == "https://www.youtube.com/@magnify"
+
+    updated = await UpdateNews(repository).execute(
+        news_id=news.id, link_url=None, link_url_provided=True
+    )
+    assert updated is not None
+    assert updated.link_url is None

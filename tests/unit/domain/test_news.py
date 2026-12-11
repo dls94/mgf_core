@@ -100,3 +100,20 @@ def test_update_content_can_clear_cover_image():
     news.update_content(cover_image_url=None, cover_image_url_provided=True)
 
     assert news.cover_image_url is None
+
+
+def test_news_has_no_link_by_default():
+    assert make_news().link_url is None
+
+
+def test_update_content_sets_and_clears_link():
+    news = make_news()
+
+    news.update_content(link_url="https://www.youtube.com/@magnify")
+    assert news.link_url == "https://www.youtube.com/@magnify"
+
+    news.update_content(title="Autre titre")
+    assert news.link_url == "https://www.youtube.com/@magnify"
+
+    news.update_content(link_url=None, link_url_provided=True)
+    assert news.link_url is None

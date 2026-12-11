@@ -11,7 +11,13 @@ class CreateNews:
         title: str,
         content: str,
         cover_image_url: str | None = None,
+        link_url: str | None = None,
     ) -> News:
-        news = News(title=title, content=content, cover_image_url=cover_image_url)
+        news = News(
+            title=title,
+            content=content,
+            cover_image_url=cover_image_url,
+            link_url=link_url,
+        )
 
         return await self.repository.save(news)
