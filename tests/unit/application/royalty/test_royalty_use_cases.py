@@ -245,3 +245,81 @@ def test_exchange_rate_converts_dollars_to_euros():
     assert rate.to_eur(Decimal(5)) == Decimal(4)
     with pytest.raises(ValueError):
         ExchangeRate(date(2026, 10, 1), Decimal(0))
+
+
+IMUSICIAN_HEADER = (
+    '"Sales date","Statement date",Artist,"Release title",Barcode,Label,ISRC,'
+    '"Track title","Track version",Shop,"Transaction type",Country,Quantity,'
+    '"Revenue EUR"'
+)
+
+
+def im_row(
+    sales="2026-09",
+    statement="2026-10",
+    barcode="4061798917303",
+    shop="Spotify",
+    country="Great Britain",
+    eur="0.80",
+    qty=4,
+):
+    return (
+        f'{sales},{statement},"Roxy Olua","Na Longi",{barcode},"Magnify Music",'
+        f'FR9W12103915,"Na Longi",,{shop},Stream,{country},{qty},{eur}'
+    )
+
+
+def im_report(*rows):
+    return "\n".join((IMUSICIAN_HEADER, *rows)) + "\n"
+
+
+async def test_imports_an_imusician_statement_in_euros():
+    repository, _, use_case = make()
+
+    record = await use_case.execute(
+        im_report(im_row(), im_row(barcode="", shop="YouTube Content ID")), "im.csv"
+    )
+
+    assert record.distributor == "iMusician"
+    line = repository.lines[0]
+    assert line.distributor == "iMusician"
+    assert line.country == "GB"
+    assert line.earnings_eur == Decimal("0.80")
+    assert line.earnings_usd == Decimal("1.0000")  # 0,80 € x 1,25 $/€ (sept.)
+    assert line.date_inserted == date(2026, 10, 1)
+    assert repository.lines[1].upc == "4061798917303"  # repris du même ISRC
+
+
+async def test_imusician_and_distrokid_do_not_replace_each_other():
+    repository, _, use_case = make()
+    await use_case.execute(report(row(inserted="2026-10-01")), "dk.csv")
+
+    await use_case.execute(im_report(im_row(statement="2026-10")), "im.csv")
+    await use_case.execute(im_report(im_row(statement="2026-10")), "im.csv")
+
+    assert sorted(line.distributor for line in repository.lines) == [
+        "DistroKid",
+        "iMusician",
+    ]
+
+
+async def test_dashboard_mixes_distributors_with_native_euros():
+    repository, _, use_case = make()
+    await use_case.execute(report(row(usd="1.10")), "dk.csv")  # 1 € en octobre
+    await use_case.execute(im_report(im_row(eur="0.80")), "im.csv")
+
+    dashboard = await GetRoyaltyDashboard(repository).execute()
+
+    assert dashboard.totals.earnings_eur == Decimal("1.80")
+    assert [b.key for b in dashboard.by_distributor] == ["DistroKid", "iMusician"]
+    imusician = await GetRoyaltyDashboard(repository).execute(
+        RoyaltyFilters(distributor="iMusician")
+    )
+    assert imusician.totals.earnings_eur == Decimal("0.80")
+
+
+async def test_unknown_format_is_rejected():
+    _, _, use_case = make()
+
+    with pytest.raises(RoyaltyReportError, match="ni à un relevé de ventes iMusician"):
+        await use_case.execute("a,b\n1,2\n", "x.csv")

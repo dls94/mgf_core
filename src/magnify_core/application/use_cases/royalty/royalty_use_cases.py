@@ -1,3 +1,4 @@
+from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 from uuid import UUID
@@ -16,7 +17,7 @@ from magnify_core.domain.models import (
 
 from .distrokid_report import (
     RoyaltyReportError,
-    parse_distrokid_report,
+    parse_royalty_report,
     write_distrokid_report,
 )
 
@@ -27,10 +28,11 @@ RATES_UNAVAILABLE = (
 
 
 class ImportRoyaltyReport:
-    """Importe un rapport DistroKid.
+    """Importe un rapport DistroKid ou un relevé iMusician (reconnu tout seul).
 
-    Anti-doublon : chaque « Date Inserted » présente dans le fichier remplace
-    toutes les lignes déjà importées avec cette date. On peut donc réimporter
+    Anti-doublon, par distributeur : chaque « Date Inserted » (DistroKid) ou
+    mois de relevé (iMusician) présent dans le fichier remplace toutes les
+    lignes déjà importées avec cette date. On peut donc réimporter
     l'historique complet ou un seul mois sans compter deux fois."""
 
     def __init__(
@@ -47,12 +49,23 @@ class ImportRoyaltyReport:
         filename: str,
         imported_by: UUID | None = None,
     ) -> RoyaltyImport:
-        lines = parse_distrokid_report(content)
+        distributor, lines = parse_royalty_report(content)
         dates_inserted = {line.date_inserted for line in lines}
 
         await RefreshExchangeRates(self.repository, self.rate_provider).execute(
             {line.sale_month for line in lines}
         )
+
+        if any(line.earnings_eur is not None for line in lines):
+            rates = await self.repository.get_exchange_rates()
+            lines = [
+                replace(
+                    line, earnings_usd=rates[line.sale_month].to_usd(line.earnings_eur)
+                )
+                if line.earnings_eur is not None
+                else line
+                for line in lines
+            ]
 
         record = RoyaltyImport(
             filename=filename or "rapport.csv",
@@ -62,6 +75,7 @@ class ImportRoyaltyReport:
             last_date_inserted=max(dates_inserted),
             total_earnings_usd=sum((line.earnings_usd for line in lines), Decimal(0)),
             imported_by=imported_by,
+            distributor=distributor,
         )
         return await self.repository.replace_report(lines, dates_inserted, record)
 
@@ -156,6 +170,7 @@ class GetRoyaltyDashboard:
             by_track=await top(RoyaltyDimension.TRACK),
             by_store=await top(RoyaltyDimension.STORE),
             by_country=await top(RoyaltyDimension.COUNTRY),
+            by_distributor=await top(RoyaltyDimension.DISTRIBUTOR),
         )
 
 

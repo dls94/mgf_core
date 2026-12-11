@@ -5,6 +5,8 @@ from .moment import Moment
 from .news import News
 from .release import Release, ReleaseType, Track
 from .royalty import (
+    DISTROKID,
+    IMUSICIAN,
     ExchangeRate,
     RoyaltyBucket,
     RoyaltyDashboard,
@@ -18,6 +20,8 @@ from .site_page import SitePage
 from .user import User, UserRole
 
 __all__ = [
+    "DISTROKID",
+    "IMUSICIAN",
     "Artist",
     "ContactMessage",
     "Event",

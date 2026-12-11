@@ -73,3 +73,13 @@ def test_written_report_can_be_parsed_back():
     lines = parse_distrokid_report(HEADER + "\n" + ROW + "\n")
 
     assert parse_distrokid_report(write_distrokid_report(lines)) == lines
+
+
+def test_country_names_become_iso_codes():
+    from magnify_core.application.use_cases.royalty import country_code
+
+    assert country_code("Great Britain") == "GB"
+    assert country_code("Congo, The Democratic Republic Of The") == "CD"
+    assert country_code("Côte d'Ivoire") == "CI"
+    assert country_code("fr") == "FR"
+    assert country_code("Atlantis") == "Atlantis"
