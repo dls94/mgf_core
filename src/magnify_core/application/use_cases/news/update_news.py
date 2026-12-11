@@ -15,6 +15,8 @@ class UpdateNews:
         content: str | None = None,
         cover_image_url: str | None = None,
         cover_image_url_provided: bool = False,
+        link_url: str | None = None,
+        link_url_provided: bool = False,
     ) -> News | None:
         news = await self.repository.get_by_id(news_id)
 
@@ -26,6 +28,8 @@ class UpdateNews:
             content=content,
             cover_image_url=cover_image_url,
             cover_image_url_provided=cover_image_url_provided,
+            link_url=link_url,
+            link_url_provided=link_url_provided,
         )
 
         return await self.repository.save(news)

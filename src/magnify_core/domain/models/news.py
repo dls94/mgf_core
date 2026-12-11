@@ -14,6 +14,7 @@ class News:
     content: str
     id: UUID = field(default_factory=uuid4)
     cover_image_url: str | None = None
+    link_url: str | None = None
     is_published: bool = False
     published_at: datetime | None = None
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
@@ -42,6 +43,8 @@ class News:
         content: str | None = None,
         cover_image_url: str | None = None,
         cover_image_url_provided: bool = False,
+        link_url: str | None = None,
+        link_url_provided: bool = False,
     ) -> None:
         if title is not None:
             _ensure_not_blank(title, TITLE_REQUIRED)
@@ -53,6 +56,9 @@ class News:
 
         if cover_image_url_provided or cover_image_url is not None:
             self.cover_image_url = cover_image_url
+
+        if link_url_provided or link_url is not None:
+            self.link_url = link_url
 
 
 def _ensure_not_blank(value: str, message: str) -> None:
