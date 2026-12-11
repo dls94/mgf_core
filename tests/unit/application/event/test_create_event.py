@@ -31,6 +31,7 @@ async def test_create_event():
     assert event.is_published is False
     assert event.id in repository.events
 
+
 async def test_create_event_rejects_unknown_artist():
     repository = AsyncMock(spec=EventRepositoryPort)
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -49,6 +50,7 @@ async def test_create_event_rejects_unknown_artist():
         )
 
     repository.save.assert_not_awaited()
+
 
 async def test_create_event_accepts_existing_artist():
     repository = AsyncMock(spec=EventRepositoryPort)

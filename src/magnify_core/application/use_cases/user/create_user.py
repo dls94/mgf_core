@@ -23,9 +23,7 @@ class CreateUser:
         artist_id: UUID | None = None,
         is_owner: bool = False,
     ) -> User:
-        if is_owner and any(
-            user.is_owner for user in await self.repository.list_all()
-        ):
+        if is_owner and any(user.is_owner for user in await self.repository.list_all()):
             raise AdminRightsError("Il y a déjà un propriétaire.")
 
         if artist_id is not None:

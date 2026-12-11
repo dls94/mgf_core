@@ -18,11 +18,7 @@ class InMemoryEventRepository:
         return list(self.events.values())
 
     async def list_upcoming(self) -> list[Event]:
-        return [
-            event
-            for event in self.events.values()
-            if not event.is_past()
-        ]
+        return [event for event in self.events.values() if not event.is_past()]
 
     async def delete(self, event_id: UUID) -> bool:
         if event_id not in self.events:

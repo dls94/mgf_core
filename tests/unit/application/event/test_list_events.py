@@ -35,6 +35,7 @@ async def test_list_events():
 
     assert result == [event_1, event_2]
 
+
 async def test_list_upcoming_events():
     repository = InMemoryEventRepository()
 

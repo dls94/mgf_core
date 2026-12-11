@@ -72,6 +72,7 @@ async def test_update_user_rejects_blank_email():
     with pytest.raises(ValueError, match="L'email est obligatoire"):
         await use_case.execute(user.id, actor=OWNER, email="   ")
 
+
 async def test_update_user_to_artist_requires_artist_id():
     repository = InMemoryUserRepository()
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -90,6 +91,7 @@ async def test_update_user_to_artist_requires_artist_id():
             user_id=user.id,
             role=UserRole.ARTIST,
         )
+
 
 async def test_update_user_to_artist_with_artist_id():
     repository = InMemoryUserRepository()
@@ -123,6 +125,7 @@ async def test_update_user_to_artist_with_artist_id():
     assert updated.role == UserRole.ARTIST
     assert updated.artist_id == artist_id
 
+
 async def test_update_artist_user_to_admin_clears_artist_id():
     repository = InMemoryUserRepository()
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -147,6 +150,7 @@ async def test_update_artist_user_to_admin_clears_artist_id():
     assert updated is not None
     assert updated.role == UserRole.ADMIN
     assert updated.artist_id is None
+
 
 async def test_update_artist_user_without_artist_id_keeps_existing_artist_id():
     repository = InMemoryUserRepository()
@@ -174,6 +178,7 @@ async def test_update_artist_user_without_artist_id_keeps_existing_artist_id():
     assert updated.artist_id == artist_id
     assert updated.email == "new-artist@magnify.music"
 
+
 async def test_update_user_rejects_unknown_artist():
     repository = AsyncMock(spec=UserRepositoryPort)
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -197,6 +202,7 @@ async def test_update_user_rejects_unknown_artist():
         )
 
     repository.save.assert_not_awaited()
+
 
 async def test_update_user_accepts_existing_artist():
     repository = AsyncMock(spec=UserRepositoryPort)
@@ -230,6 +236,7 @@ async def test_update_user_accepts_existing_artist():
     assert user.artist_id == artist_id
     artist_repository.get_by_id.assert_awaited_once_with(artist_id)
     repository.save.assert_awaited_once()
+
 
 async def test_update_artist_user_rejects_null_artist_id():
     repository = InMemoryUserRepository()

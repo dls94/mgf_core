@@ -6,11 +6,9 @@ class TokenProviderPort(Protocol):
         self,
         subject: str,
         claims: dict[str, Any],
-    ) -> str:
-        ...
+    ) -> str: ...
 
     def decode_access_token(
         self,
         token: str,
-    ) -> dict[str, Any] | None:
-        ...
+    ) -> dict[str, Any] | None: ...

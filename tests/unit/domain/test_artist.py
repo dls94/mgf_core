@@ -8,25 +8,35 @@ from magnify_core.domain.models import Artist
 
 def test_artist_require_a_name():
     with pytest.raises(ValueError):
-        Artist(name="",)
+        Artist(
+            name="",
+        )
+
 
 def test_artist_reject_blank_name():
     with pytest.raises(ValueError):
-        Artist(name="  ",)
+        Artist(
+            name="  ",
+        )
+
 
 def test_artist_has_an_id():
     artist = Artist(name="Test Artist")
 
     assert isinstance(artist.id, UUID)
 
+
 def test_artist_can_be_created_without_optional_information():
-    artist = Artist(name="Test Artist",)
+    artist = Artist(
+        name="Test Artist",
+    )
 
     assert artist.name == "Test Artist"
     assert artist.bio is None
     assert artist.picture_url is None
     assert artist.spotify_url is None
     assert artist.instagram_url is None
+
 
 def test_artist_profile_is_incomplete_without_bio():
     artist = Artist(
@@ -61,9 +71,7 @@ def test_artist_accepts_valid_spotify_url():
         name="Test Artist",
     )
 
-    artist.update_social_links(
-        spotify_url="https://open.spotify.com/artist/123"
-    )
+    artist.update_social_links(spotify_url="https://open.spotify.com/artist/123")
 
     assert artist.spotify_url == "https://open.spotify.com/artist/123"
 
@@ -74,9 +82,8 @@ def test_artist_rejects_invalid_spotify_url():
     )
 
     with pytest.raises(ValueError, match="URL Spotify est invalide"):
-        artist.update_social_links(
-            spotify_url="https://example.com/artist"
-        )
+        artist.update_social_links(spotify_url="https://example.com/artist")
+
 
 def test_artist_has_creation_date():
     artist = Artist(
@@ -85,6 +92,7 @@ def test_artist_has_creation_date():
 
     assert isinstance(artist.created_at, datetime)
     assert artist.created_at.tzinfo == UTC
+
 
 def test_artist_can_update_social_links():
     artist = Artist(
@@ -99,6 +107,7 @@ def test_artist_can_update_social_links():
     assert artist.spotify_url == "https://open.spotify.com/artist/123"
     assert artist.instagram_url == "https://instagram.com/testartist"
 
+
 def test_artist_keeps_existing_social_links_when_not_updated():
     artist = Artist(
         name="Test Artist",
@@ -111,6 +120,7 @@ def test_artist_keeps_existing_social_links_when_not_updated():
 
     assert artist.spotify_url == "https://open.spotify.com/artist/123"
     assert artist.instagram_url == "https://instagram.com/testartist"
+
 
 def test_artist_can_update_profile():
     artist = Artist(
@@ -161,9 +171,8 @@ def test_artist_update_profile_rejects_invalid_spotify_url():
     artist = Artist(name="Artiste")
 
     with pytest.raises(ValueError, match="Spotify"):
-        artist.update_profile(
-            spotify_url="https://youtube.com/artist"
-        )
+        artist.update_profile(spotify_url="https://youtube.com/artist")
+
 
 def test_artist_is_current_by_default():
     artist = Artist(name="Test Artist")

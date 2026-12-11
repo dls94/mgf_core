@@ -22,19 +22,14 @@ class Track:
             raise ValueError("Le titre du morceau est obligatoire.")
 
         if self.duration_seconds <= 0:
-            raise ValueError(
-                "La durée du morceau doit être supérieure à zéro."
-            )
+            raise ValueError("La durée du morceau doit être supérieure à zéro.")
 
         if self.track_number < 1:
-            raise ValueError(
-                "Le numéro de piste doit être supérieur ou égal à 1."
-            )
+            raise ValueError("Le numéro de piste doit être supérieur ou égal à 1.")
 
 
 @dataclass
 class Release:
-
     title: str
     release_type: ReleaseType
     release_date: date
@@ -50,16 +45,17 @@ class Release:
     is_featured: bool = False  # Sortie mise « à la une » sur la vitrine
     created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
-
     # 2. Règles Métier (Comportement de l'entité)
-    def add_track(self, title: str, duration_seconds: int, isrc: str | None = None) -> None:
+    def add_track(
+        self, title: str, duration_seconds: int, isrc: str | None = None
+    ) -> None:
         """Ajoute une piste à la sortie en incrémentant le numéro de piste."""
         track_number = len(self.tracks) + 1
         new_track = Track(
             title=title,
             duration_seconds=duration_seconds,
             isrc=isrc,
-            track_number=track_number
+            track_number=track_number,
         )
         self.tracks.append(new_track)
 
@@ -75,9 +71,7 @@ class Release:
         """Publie la release si les conditions métier sont remplies."""
 
         if self.is_published:
-            raise ValueError(
-                "La release est déjà publiée."
-            )
+            raise ValueError("La release est déjà publiée.")
 
         if not self.can_be_published():
             raise ValueError(
@@ -98,9 +92,7 @@ class Release:
         """Remplace la liste des morceaux, renumérotés dans l'ordre donné."""
 
         if self.is_published and not tracks:
-            raise ValueError(
-                "Une release publiée doit garder au moins un morceau."
-            )
+            raise ValueError("Une release publiée doit garder au moins un morceau.")
 
         self.tracks = [
             Track(
@@ -116,9 +108,7 @@ class Release:
         """Met la sortie « à la une ». Seule une sortie publiée peut l'être."""
 
         if not self.is_published:
-            raise ValueError(
-                "Seule une release publiée peut être mise à la une."
-            )
+            raise ValueError("Seule une release publiée peut être mise à la une.")
 
         self.is_featured = True
 
@@ -127,16 +117,16 @@ class Release:
         self.is_featured = False
 
     def update_profile(
-            self,
-            title: str | None = None,
-            release_type: ReleaseType | None = None,
-            release_date: date | None = None,
-            cover_url: str | None = None,
-            upc: str | None = None,
-            spotify_url: str | None = None,
-            artist_id: UUID | None = None,
-            artist_id_provided: bool = False,
-            smart_link_url: str | None = None,
+        self,
+        title: str | None = None,
+        release_type: ReleaseType | None = None,
+        release_date: date | None = None,
+        cover_url: str | None = None,
+        upc: str | None = None,
+        spotify_url: str | None = None,
+        artist_id: UUID | None = None,
+        artist_id_provided: bool = False,
+        smart_link_url: str | None = None,
     ) -> None:
         if title is not None:
             if not title.strip():

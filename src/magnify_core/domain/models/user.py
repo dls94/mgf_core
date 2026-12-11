@@ -18,9 +18,7 @@ class User:
     artist_id: UUID | None = None
     is_active: bool = True
     is_owner: bool = False
-    created_at: datetime = field(
-        default_factory=lambda: datetime.now(UTC)
-    )
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def __post_init__(self) -> None:
         if not self.email or not self.email.strip():

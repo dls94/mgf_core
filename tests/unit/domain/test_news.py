@@ -30,9 +30,7 @@ def test_news_requires_title(title):
 
 @pytest.mark.parametrize("content", ["", "   "])
 def test_news_requires_content(content):
-    with pytest.raises(
-        ValueError, match="Le contenu de l'actualité est obligatoire."
-    ):
+    with pytest.raises(ValueError, match="Le contenu de l'actualité est obligatoire."):
         make_news(content=content)
 
 
@@ -92,9 +90,7 @@ def test_update_content_rejects_blank_title():
 def test_update_content_rejects_blank_content():
     news = make_news()
 
-    with pytest.raises(
-        ValueError, match="Le contenu de l'actualité est obligatoire."
-    ):
+    with pytest.raises(ValueError, match="Le contenu de l'actualité est obligatoire."):
         news.update_content(content="  ")
 
 

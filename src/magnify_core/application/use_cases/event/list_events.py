@@ -14,7 +14,9 @@ class ListEvents:
 
     async def execute_published(self) -> list[Event]:
         """Événements visibles sur la vitrine."""
-        return [event for event in await self.repository.list_all() if event.is_published]
+        return [
+            event for event in await self.repository.list_all() if event.is_published
+        ]
 
     async def execute_upcoming_published(self) -> list[Event]:
         return [

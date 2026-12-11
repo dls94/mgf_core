@@ -24,10 +24,12 @@ def test_event_can_be_created():
     assert event.event_type == EventType.CONCERT
     assert event.is_published is False
 
+
 def test_event_has_an_id():
     event = make_event()
 
     assert isinstance(event.id, UUID)
+
 
 def test_event_requires_a_title():
     with pytest.raises(ValueError):
@@ -47,17 +49,13 @@ def test_event_has_timezone_aware_creation_date():
 
 
 def test_event_can_be_past():
-    event = make_event(
-        event_date=datetime.now(UTC) - timedelta(days=1)
-    )
+    event = make_event(event_date=datetime.now(UTC) - timedelta(days=1))
 
     assert event.is_past() is True
 
 
 def test_event_can_be_future():
-    event = make_event(
-        event_date=datetime.now(UTC) + timedelta(days=1)
-    )
+    event = make_event(event_date=datetime.now(UTC) + timedelta(days=1))
 
     assert event.is_past() is False
 
@@ -78,11 +76,13 @@ def test_event_cannot_be_published_twice():
     with pytest.raises(ValueError, match="déjà publié"):
         event.publish()
 
+
 def test_event_requires_timezone_aware_event_date():
     with pytest.raises(ValueError, match="date doit être timezone-aware"):
         make_event(
-            event_date=datetime(2026, 10, 15, 20, 0), # noqa: DTZ001
+            event_date=datetime(2026, 10, 15, 20, 0),  # noqa: DTZ001
         )
+
 
 def test_event_can_update_profile():
     event = make_event()
@@ -96,6 +96,7 @@ def test_event_can_update_profile():
     assert event.title == "Concert Magnify Deluxe"
     assert event.description == "Nouvelle description"
     assert event.city == "Paris"
+
 
 def test_published_event_can_be_unpublished():
     event = make_event()

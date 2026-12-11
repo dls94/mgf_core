@@ -13,7 +13,10 @@ class FakePasswordHasher:
         return f"hashed:{password}"
 
     def verify(self, password: str, password_hash: str) -> bool:
-        return password == self.valid_password and password_hash == "hashed:correct-password"
+        return (
+            password == self.valid_password
+            and password_hash == "hashed:correct-password"
+        )
 
 
 async def test_authenticate_user_returns_user_with_valid_credentials():

@@ -5,7 +5,6 @@ from magnify_core.domain.models import Artist
 
 
 class GetArtist:
-
     def __init__(self, repository: ArtistRepositoryPort) -> None:
         self.repository = repository
 

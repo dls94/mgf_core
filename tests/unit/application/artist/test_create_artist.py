@@ -37,6 +37,7 @@ async def test_create_artist_rejects_blank_name():
 
     assert repository.artists == {}
 
+
 async def test_create_artist_can_create_a_former_artist():
     repository = InMemoryArtistRepository()
 
