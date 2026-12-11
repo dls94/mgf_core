@@ -5,7 +5,6 @@ from uuid import UUID, uuid4
 
 @dataclass
 class Artist:
-
     name: str
     id: UUID = field(default_factory=uuid4)
     bio: str | None = None
@@ -20,9 +19,7 @@ class Artist:
             raise ValueError("Le nom de l'artiste est obligatoire.")
 
     def update_social_links(
-            self,
-            spotify_url: str | None = None,
-            instagram_url: str | None = None
+        self, spotify_url: str | None = None, instagram_url: str | None = None
     ) -> None:
         """Exemple de règle métier : mise à jour des réseaux sociaux."""
 
@@ -36,20 +33,16 @@ class Artist:
 
     def is_profile_complete(self) -> bool:
         """Vérifie si la fiche artiste est complète pour être affichée sur le site."""
-        return bool(
-            self.name
-            and self.bio
-            and self.picture_url
-        )
+        return bool(self.name and self.bio and self.picture_url)
 
     def update_profile(
-            self,
-            name: str | None = None,
-            bio: str | None = None,
-            picture_url: str | None = None,
-            spotify_url: str | None = None,
-            instagram_url: str | None = None,
-            is_former: bool | None = None,
+        self,
+        name: str | None = None,
+        bio: str | None = None,
+        picture_url: str | None = None,
+        spotify_url: str | None = None,
+        instagram_url: str | None = None,
+        is_former: bool | None = None,
     ) -> None:
         if name is not None:
             if not name.strip():

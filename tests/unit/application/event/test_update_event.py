@@ -40,6 +40,7 @@ async def test_update_event():
     assert result.city == "Paris"
     assert result.event_type == EventType.CONCERT
 
+
 async def test_update_event_returns_none_when_not_found():
     repository = InMemoryEventRepository()
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -52,6 +53,7 @@ async def test_update_event_returns_none_when_not_found():
     )
 
     assert result is None
+
 
 async def test_update_event_rejects_unknown_artist():
     repository = AsyncMock(spec=EventRepositoryPort)
@@ -77,6 +79,7 @@ async def test_update_event_rejects_unknown_artist():
         )
 
     repository.save.assert_not_awaited()
+
 
 async def test_update_event_can_clear_artist():
     repository = AsyncMock(spec=EventRepositoryPort)
@@ -106,6 +109,7 @@ async def test_update_event_can_clear_artist():
     assert result is event
     assert result.artist_id is None
     repository.save.assert_awaited_once()
+
 
 async def test_update_event_accepts_existing_artist():
     repository = AsyncMock(spec=EventRepositoryPort)

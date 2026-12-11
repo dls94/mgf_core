@@ -56,7 +56,6 @@ async def test_update_release_returns_none_when_release_does_not_exist():
     assert result is None
 
 
-
 async def test_update_release_sets_smart_link():
     repository = InMemoryReleaseRepository()
     release = Release(

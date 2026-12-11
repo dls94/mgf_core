@@ -61,6 +61,7 @@ async def test_update_artist_rejects_invalid_profile_data():
             name="   ",
         )
 
+
 async def test_update_artist_can_toggle_former_status():
     repository = InMemoryArtistRepository()
     artist = Artist(name="Artiste")

@@ -5,7 +5,6 @@ from magnify_core.domain.models import Artist
 
 
 class ArtistRepositoryPort(Protocol):
-
     async def save(self, artist: Artist) -> Artist:
         pass
 

@@ -12,7 +12,9 @@ from magnify_core.domain.models import Event, EventType
 from tests.fakes.event_repository import InMemoryEventRepository
 
 
-def make_event(title: str = "Concert", *, days: int = 10, published: bool = False) -> Event:
+def make_event(
+    title: str = "Concert", *, days: int = 10, published: bool = False
+) -> Event:
     event = Event(
         title=title,
         description="Description",

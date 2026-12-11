@@ -90,7 +90,10 @@ async def test_replace_release_tracks():
     )
 
     assert result is not None
-    assert [(t.track_number, t.title) for t in result.tracks] == [(1, "Un"), (2, "Deux")]
+    assert [(t.track_number, t.title) for t in result.tracks] == [
+        (1, "Un"),
+        (2, "Deux"),
+    ]
     assert repository.releases[release.id].tracks[1].isrc == "FRXXX2600002"
 
 
@@ -105,6 +108,8 @@ async def test_replace_tracks_rejects_invalid_track():
 
 
 async def test_replace_tracks_of_unknown_release_returns_none():
-    result = await ReplaceReleaseTracks(InMemoryReleaseRepository()).execute(uuid4(), [])
+    result = await ReplaceReleaseTracks(InMemoryReleaseRepository()).execute(
+        uuid4(), []
+    )
 
     assert result is None

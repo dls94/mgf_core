@@ -4,7 +4,6 @@ from magnify_core.domain.models import Artist
 
 
 class InMemoryArtistRepository:
-
     def __init__(self) -> None:
         self.artists: dict[UUID, Artist] = {}
 

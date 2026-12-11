@@ -98,9 +98,7 @@ async def test_create_user_refuses_a_second_owner(owner, artist_repository):
 # --- Retrait des droits par un admin non propriétaire ------------------------
 
 
-async def test_non_owner_cannot_demote_an_admin(
-    other_admin, artist_repository
-):
+async def test_non_owner_cannot_demote_an_admin(other_admin, artist_repository):
     target = admin()
     repository = await setup(other_admin, target)
 
@@ -116,9 +114,7 @@ async def test_non_owner_cannot_demote_an_admin(
     assert target.role == UserRole.ADMIN
 
 
-async def test_non_owner_cannot_deactivate_an_admin(
-    other_admin, artist_repository
-):
+async def test_non_owner_cannot_deactivate_an_admin(other_admin, artist_repository):
     target = admin()
     repository = await setup(other_admin, target)
 
@@ -140,9 +136,7 @@ async def test_non_owner_cannot_delete_an_admin(other_admin):
     assert await repository.get_by_id(target.id) is target
 
 
-async def test_non_owner_can_still_edit_an_admin_email(
-    other_admin, artist_repository
-):
+async def test_non_owner_can_still_edit_an_admin_email(other_admin, artist_repository):
     target = admin()
     repository = await setup(other_admin, target)
 
@@ -153,9 +147,7 @@ async def test_non_owner_can_still_edit_an_admin_email(
     assert updated.email == "renamed@magnify.music"
 
 
-async def test_non_owner_can_promote_an_artist_to_admin(
-    other_admin, artist_repository
-):
+async def test_non_owner_can_promote_an_artist_to_admin(other_admin, artist_repository):
     target = artist_user(uuid4())
     repository = await setup(other_admin, target)
 
@@ -166,9 +158,7 @@ async def test_non_owner_can_promote_an_artist_to_admin(
     assert updated.role == UserRole.ADMIN
 
 
-async def test_non_owner_can_manage_artist_accounts(
-    other_admin, artist_repository
-):
+async def test_non_owner_can_manage_artist_accounts(other_admin, artist_repository):
     target = artist_user(uuid4())
     repository = await setup(other_admin, target)
 

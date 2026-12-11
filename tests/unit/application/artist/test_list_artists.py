@@ -27,6 +27,7 @@ async def test_list_artists_returns_empty_list_when_no_artists():
 
     assert result == []
 
+
 async def test_list_artists_can_exclude_former_artists():
     repository = InMemoryArtistRepository()
     current = Artist(name="Actuelle")

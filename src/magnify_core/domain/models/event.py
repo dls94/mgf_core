@@ -13,7 +13,6 @@ class EventType(str, Enum):
 
 @dataclass
 class Event:
-
     title: str
     description: str
     event_type: EventType
@@ -25,9 +24,7 @@ class Event:
     ticket_url: str | None = None
     cover_image_url: str | None = None
     is_published: bool = False
-    created_at: datetime = field(
-        default_factory=lambda: datetime.now(UTC)
-    )
+    created_at: datetime = field(default_factory=lambda: datetime.now(UTC))
 
     def __post_init__(self) -> None:
         if not self.title or not self.title.strip():
@@ -45,9 +42,7 @@ class Event:
             raise ValueError("L'événement est déjà publié.")
 
         if not self.title or not self.title.strip() or not self.event_date:
-            raise ValueError(
-                "Impossible de publier un événement sans titre ni date."
-            )
+            raise ValueError("Impossible de publier un événement sans titre ni date.")
 
         self.is_published = True
 
@@ -58,17 +53,17 @@ class Event:
         self.is_published = False
 
     def update_profile(
-            self,
-            title: str | None = None,
-            description: str | None = None,
-            event_type: EventType | None = None,
-            event_date: datetime | None = None,
-            artist_id: UUID | None = None,
-            artist_id_provided: bool = False,
-            venue_name: str | None = None,
-            city: str | None = None,
-            ticket_url: str | None = None,
-            cover_image_url: str | None = None,
+        self,
+        title: str | None = None,
+        description: str | None = None,
+        event_type: EventType | None = None,
+        event_date: datetime | None = None,
+        artist_id: UUID | None = None,
+        artist_id_provided: bool = False,
+        venue_name: str | None = None,
+        city: str | None = None,
+        ticket_url: str | None = None,
+        cover_image_url: str | None = None,
     ) -> None:
         if title is not None:
             if not title.strip():

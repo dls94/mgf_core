@@ -9,9 +9,7 @@ from magnify_core.domain.models import User, UserRole
 
 class UpdateUser:
     def __init__(
-            self,
-            repository: UserRepositoryPort,
-            artist_repository: ArtistRepositoryPort
+        self, repository: UserRepositoryPort, artist_repository: ArtistRepositoryPort
     ) -> None:
         self.repository = repository
         self.artist_repository = artist_repository
@@ -62,9 +60,8 @@ class UpdateUser:
                     "Un utilisateur ARTIST doit être associé à un artiste."
                 )
 
-
         elif target_role == UserRole.ADMIN and (
-                role == UserRole.ADMIN or artist_id_provided
+            role == UserRole.ADMIN or artist_id_provided
         ):
             user.artist_id = artist_id
 

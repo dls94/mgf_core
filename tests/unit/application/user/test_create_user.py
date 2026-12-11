@@ -27,6 +27,7 @@ async def test_create_user():
     assert user.role == UserRole.ADMIN
     assert user.id in repository.users
 
+
 async def test_create_artist_user_with_artist_id():
     repository = InMemoryUserRepository()
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -52,6 +53,7 @@ async def test_create_artist_user_with_artist_id():
     assert user.artist_id == artist_id
     assert user.id in repository.users
 
+
 async def test_create_artist_user_rejects_unknown_artist():
     repository = AsyncMock(spec=UserRepositoryPort)
     artist_repository = AsyncMock(spec=ArtistRepositoryPort)
@@ -69,6 +71,7 @@ async def test_create_artist_user_rejects_unknown_artist():
         )
 
     repository.save.assert_not_awaited()
+
 
 async def test_create_artist_user_accepts_existing_artist():
     repository = AsyncMock(spec=UserRepositoryPort)
